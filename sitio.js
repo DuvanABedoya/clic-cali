@@ -9,7 +9,7 @@
   };
   var require_sitio = __commonJS({
     "sitio.js"() {
-      const WHATSAPP = "";
+      const WHATSAPP = "573152588075";
       const $ = (s) => document.querySelector(s);
       const $$ = (s) => [...document.querySelectorAll(s)];
       const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -25,49 +25,66 @@
         a.rel = "noopener";
       });
       const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+      const VENDE = { h: "Recibe pedidos", l: ["Pida ahora,", "sale mañana."], b: "Hacer el pedido" };
+      const CITA = { h: "Recibe citas", l: ["Pida su cita", "esta noche."], b: "Apartar la hora" };
+      const NV = "le deja el pedido hecho";
+      const NC = "le deja la cita pedida";
       const TIPOS = {
-        "Veterinaria": { a: "vet", yo: "veterinaria", q: ["veterinaria abierta cerca", "cuánto vale vacunar un perro"], h: "Su mascota, en buenas manos", c: "Consulta, vacunas y peluquería, con cita.", b: "Pedir cita", s: [["Consulta", "con cita"], ["Vacunas", "todos los días"], ["Baño y peluquería", "con cita"], ["Urgencias", "por WhatsApp"]] },
-        "Taller": { a: "tal", yo: "taller", q: ["taller de carros en el sur", "cambio de aceite hoy"], h: "Su carro listo, sin sorpresas", c: "Primero la cotización, después el arreglo.", b: "Cotizar arreglo", s: [["Diagnóstico", "el mismo día"], ["Frenos", "con cita"], ["Cambio de aceite", "sin cita"], ["Suspensión", "según revisión"]] },
-        "Salud": { a: "sal", yo: "consultorio", q: ["fisioterapia cerca de mí", "cita para dolor de espalda"], h: "Vuelva a moverse sin dolor", c: "Atención uno a uno, a la hora acordada.", b: "Agendar valoración", s: [["Valoración", "con cita"], ["Terapia", "por sesiones"], ["A domicilio", "según sector"], ["Controles", "cada semana"]] },
-        "Barbería": { a: "bar", yo: "barbería", q: ["barbería abierta el domingo", "corte y barba precio"], h: "Buen corte, sin hacer fila", c: "Escoja el barbero, aparte la hora y llegue.", b: "Apartar turno", s: [["Corte", "con turno"], ["Barba", "con turno"], ["Corte y barba", "con turno"], ["Cejas", "sin cita"]] },
-        "Uñas": { a: "una", yo: "salón de uñas", q: ["uñas semipermanentes cali", "manicure cerca de mí"], h: "Sus uñas, a la hora que pueda", c: "Vea los diseños y reserve sin llamar.", b: "Reservar", s: [["Semipermanente", "con reserva"], ["Acrílicas", "con reserva"], ["Pedicure", "con reserva"], ["Diseños", "ver fotos"]] },
-        "Comida": { a: "com", yo: "panadería", q: ["panadería cerca abierta", "domicilio de almuerzo"], h: "Recién hecho, todos los días", c: "Mire la carta y pida para recoger o a domicilio.", b: "Hacer un pedido", s: [["Pan del día", "desde temprano"], ["Tortas", "por encargo"], ["Desayunos", "todos los días"], ["Domicilios", "según sector"]] },
-        "Tienda": { a: "tie", yo: "tienda", q: ["dónde comprar regalos en cali", "tienda abierta ahora"], h: "Todo lo que vende, a la mano", c: "Productos, horario y dirección en un solo lugar.", b: "Preguntar por un producto", s: [["Productos", "ver todos"], ["Domicilios", "según sector"], ["Horario", "hoy abierto"], ["Cómo llegar", "ver mapa"]] }
+        "Flores": { a: "flo", w: "m", d: "Su floristería", yo: "floristería", no: NV, g: VENDE, q: ["ramo de rosas a domicilio cali", "flores para mañana temprano"], ch: ["Pedido nuevo: ramo de 12 rosas para mañana.", "Pedido nuevo: arreglo de cumpleaños, con tarjeta.", "¿Llegan al sur? Ya vi que sí. Va mi pedido."], h: "Flores que llegan mañana", c: "Escoja el ramo, escriba la tarjeta y diga a qué hora.", b: "Hacer el pedido", m: "Quiero el ramo de 12 rosas para mañana.", s: [["Ramo de 12 rosas", "$ 65.000"], ["Arreglo de cumpleaños", "$ 80.000"], ["Girasoles", "$ 45.000"], ["Domicilio", "según el barrio"]] },
+        "Tienda": { a: "tie", d: "Su tienda", yo: "tienda", no: NV, g: VENDE, q: ["dónde comprar regalos en cali", "tienda con domicilio en el sur"], ch: ["Pedido nuevo: 2 productos, para entregar mañana.", "Vi el precio en la página. Ya hice el pedido.", "¿Hacen envíos? Ya vi que sí, gracias."], h: "Compre hoy, recíbalo mañana", c: "Productos con precio, y el pedido queda hecho de una vez.", b: "Hacer el pedido", m: "Quiero hacer un pedido para mañana.", s: [["Lo más nuevo", "ver precios"], ["Para regalar", "ver precios"], ["Domicilio", "según el barrio"], ["Cómo pagar", "ver medios"]] },
+        "Comida": { a: "com", d: "Su panadería", yo: "panadería", no: NV, g: VENDE, q: ["desayuno sorpresa a domicilio", "torta para mañana cali"], ch: ["Pedido nuevo: pan y café para 10, a las 7 a. m.", "Pedido nuevo: una torta para mañana en la tarde.", "¿Abren el domingo? Ya vi el horario, gracias."], h: "Pídalo hoy, recién hecho mañana", c: "Deje el encargo esta noche y recójalo temprano.", b: "Hacer el encargo", m: "Quiero encargar pan y café para 10, a las 7 a. m.", s: [["Desayuno para dos", "$ 28.000"], ["Torta de media libra", "$ 55.000"], ["Pan surtido", "$ 12.000"], ["Domicilio", "según el barrio"]] },
+        "Taller": { a: "tal", d: "Su taller", yo: "taller", no: NC, g: CITA, q: ["taller de carros en el sur", "cambio de aceite mañana"], ch: ["Cita pedida: cambio de aceite, mañana 8 a. m.", "Vi el precio en la página. Dejé la cita pedida.", "¿Dónde quedan? Ya vi el mapa, gracias."], h: "Su carro listo, sin sorpresas", c: "Deje la cita pedida y llegue directo.", b: "Pedir la cita", m: "Quiero cita para cambio de aceite mañana.", s: [["Cambio de aceite", "con cita"], ["Frenos", "con cita"], ["Diagnóstico", "el mismo día"], ["Suspensión", "según revisión"]] },
+        "Veterinaria": { a: "vet", d: "Su veterinaria", yo: "veterinaria", no: NC, g: CITA, q: ["cuánto vale vacunar un perro", "peluquería canina para mañana"], ch: ["Cita pedida: vacuna para Milo, mañana 9 a. m.", "Vi el precio del baño. Dejé la cita pedida.", "¿Dónde quedan? Ya vi el mapa, gracias."], h: "Su mascota, en buenas manos", c: "Consulta, vacunas y peluquería, con cita.", b: "Pedir la cita", m: "Quiero cita para vacunar a mi perro.", s: [["Consulta", "con cita"], ["Vacunas", "todos los días"], ["Baño y peluquería", "con cita"], ["Desparasitación", "sin cita"]] },
+        "Uñas": { a: "una", d: "Su salón", yo: "salón de uñas", no: NC, g: CITA, q: ["uñas semipermanentes cali", "manicure para el sábado"], ch: ["Cita pedida: semipermanente, sábado 10 a. m.", "Vi los diseños en la página. Dejé la cita.", "¿Dónde quedan? Ya vi el mapa, gracias."], h: "Sus uñas, a la hora que pueda", c: "Vea los diseños y deje la cita pedida.", b: "Pedir la cita", m: "Quiero cita para semipermanente el sábado.", s: [["Semipermanente", "con cita"], ["Acrílicas", "con cita"], ["Pedicure", "con cita"], ["Diseños", "ver fotos"]] },
+        "Salud": { a: "sal", d: "Su consultorio", yo: "consultorio", no: NC, g: CITA, q: ["fisioterapia cerca de mí", "cita para dolor de espalda"], ch: ["Cita pedida: valoración, jueves en la mañana.", "Vi los horarios en la página. Dejé la cita.", "¿Dónde quedan? Ya vi el mapa, gracias."], h: "Vuelva a moverse sin dolor", c: "Atención uno a uno, a la hora acordada.", b: "Pedir la cita", m: "Quiero cita de valoración esta semana.", s: [["Valoración", "con cita"], ["Terapia", "por sesiones"], ["A domicilio", "según sector"], ["Controles", "cada semana"]] },
+        "Barbería": { a: "bar", d: "Su barbería", yo: "barbería", no: NC, g: CITA, q: ["barbería abierta el domingo", "corte y barba para mañana"], ch: ["Turno pedido: corte y barba, mañana 5 p. m.", "Vi el precio en la página. Dejé el turno.", "¿Dónde quedan? Ya vi el mapa, gracias."], h: "Buen corte, sin hacer fila", c: "Escoja el barbero, aparte la hora y llegue.", b: "Pedir el turno", m: "Quiero turno para corte y barba mañana.", s: [["Corte", "con turno"], ["Barba", "con turno"], ["Corte y barba", "con turno"], ["Cejas", "sin cita"]] }
       };
       const fto = (t, k) => `assets/f/${TIPOS[t].a}-${k}.webp`;
       const COL = [["Verde", { f: "#f1f6f1", t: "#0c3b2e", a: "#f2603a", b: "#1d0d06", s: "#d3e8d9" }], ["Negro", { f: "#17191b", t: "#f6f2e8", a: "#ffc531", b: "#17191b", s: "#272b2f" }], ["Azul", { f: "#f0f7fb", t: "#12324a", a: "#1d6f97", b: "#ffffff", s: "#cfe4ef" }], ["Vino", { f: "#fdf3f1", t: "#4a1832", a: "#b93a5e", b: "#ffffff", s: "#f3d6d7" }], ["Rojo", { f: "#c93a20", t: "#fff6e4", a: "#ffcf5c", b: "#3d1208", s: "#a52c15" }]];
       let esc = null;
       let tn;
       let nombre = "";
-      let tipo = "Veterinaria";
+      let tipo = "Flores";
       let color = 0;
-      let manual = false;
-      const PISTAS = [["Veterinaria", /veterin|mascota|pet|animal/i], ["Taller", /taller|llanta|moto|auto|mec[aá]nic|carro|car wash/i], ["Salud", /fisio|dent|odont|consult|salud|dr\.|dra\.|cl[ií]nica/i], ["Barbería", /barber|peluq/i], ["Uñas", /u[nñ]as|nail|spa|belleza|est[eé]tica|sal[oó]n/i], ["Comida", /panader|restaur|pizz|caf[eé]|comida|asad|postre|torta|broaster|pollo/i], ["Tienda", /tienda|almac[eé]n|boutique|flor|ferreter|papeler|variedad/i]];
+      const PISTAS = [["Veterinaria", /veterin|mascota|pet|animal/i], ["Taller", /taller|llanta|moto|auto|mec[aá]nic|carro|car wash/i], ["Salud", /fisio|dent|odont|consult|salud|dr\.|dra\.|cl[ií]nica/i], ["Barbería", /barber|peluq/i], ["Uñas", /u[nñ]as|nail|spa|belleza|est[eé]tica|sal[oó]n/i], ["Comida", /panader|restaur|pizz|caf[eé]|comida|asad|postre|torta|broaster|pollo/i], ["Flores", /flor|rosas|vivero/i], ["Tienda", /tienda|almac[eé]n|boutique|regalo|moda|ropa|ferreter|papeler|variedad/i]];
+      const pista = (n) => PISTAS.find((x) => x[1].test(n))?.[0];
+      const titulo = () => {
+        const n = nombre.trim(), h = n && pista(n);
+        return n && (!h || h === tipo) ? n : TIPOS[tipo].d;
+      };
       const pant = $("#pant");
       let av;
       function vista() {
         const T = TIPOS[tipo], c = COL[color][1];
         for (const [k, v] of Object.entries({ pf: c.f, pt: c.t, pa: c.a, pb: c.b, ps: c.s })) pant.style.setProperty("--" + k, v);
-        pant.innerHTML = `<div class="pv"><div class="cab"><img src="${fto(tipo, "m")}" alt=""><header><b></b><span>Abierto</span></header></div><div class="cu"><h3>${T.h}</h3><p class="c">${T.c}</p><button type="button">${T.b}</button></div><ul>${T.s.map((x) => `<li>${x[0]}<span>${x[1]}</span></li>`).join("")}</ul><img class="f2f" src="${fto(tipo, "g")}" alt=""><p class="do"><b>Dónde estamos</b>Aquí van su dirección, su horario y el mapa.</p></div><div class="avi" role="status"></div>`;
-        pant.querySelector("b").textContent = nombre || "Su negocio";
+        pant.innerHTML = `<div class="pv"><div class="cab"><img src="${fto(tipo, "m")}" alt=""><header><b></b><span>${T.g.h}</span></header></div><div class="cu"><h3>${T.h}</h3><p class="c">${T.c}</p><button type="button">${T.b}</button></div><ul>${T.s.map((x) => `<li>${x[0]}<span>${x[1]}</span></li>`).join("")}</ul><img class="f2f" src="${fto(tipo, "g")}" alt=""><p class="do"><b>Dónde estamos</b>Aquí van su dirección, su horario y el mapa. Los precios de esta muestra son de ejemplo.</p></div><div class="avi" role="status"></div>`;
+        pant.querySelector("b").textContent = titulo();
         pant.scrollTop = 0;
         pant.querySelector("button").onclick = () => {
           const d = pant.querySelector(".avi");
-          d.textContent = `A su WhatsApp le llega: "Hola, vi la página de ${nombre || "su negocio"}. Quiero ${T.b.toLowerCase()}."`;
+          d.textContent = `Esto queda en su WhatsApp: "${T.m}"`;
           d.classList.add("on");
           clearTimeout(av);
           av = setTimeout(() => d.classList.remove("on"), 5e3);
         };
-        $("#pedir").href = wa(`Hola, quiero una página como la que armé en Clic Cali. Negocio: ${nombre || "(sin nombre)"}. Tipo: ${tipo}. Color: ${COL[color][0].toLowerCase()}.`);
+        $("#pedir").href = wa(`Hola, quiero una página como la que armé en Clic Cali. Negocio: ${nombre.trim() || "(sin nombre)"}. Tipo: ${tipo}. Color: ${COL[color][0].toLowerCase()}.`);
         contagiar();
       }
+      let letra = "";
       let puesto = "";
       let bi = 0;
       let bc = 0;
       let bt = 0;
       function contagiar() {
         const T = TIPOS[tipo], n = nombre.trim();
-        $$("[data-no]").forEach((e) => e.textContent = n || "Su negocio");
+        $$("[data-no]").forEach((e) => e.textContent = titulo());
+        [...$("#chats").children].forEach((c, i) => c.firstChild.textContent = T.ch[i]);
+        if (esc && letra !== titulo()) {
+          letra = titulo();
+          esc.nombre(letra);
+          finFoto = "x";
+          pedirCuadro();
+        }
         $("#ult").href = wa(n ? `Hola, quiero una página web para ${n}.` : "Hola, quiero una página web para mi negocio.");
         if (puesto === tipo) return;
         const antes = puesto;
@@ -90,11 +107,14 @@
             }
           });
         }
-        listo.then(() => {
-          if (puesto === tipo && nv.naturalWidth) {
-            fotoCalle = nv;
+        const pared = new Image();
+        pared.src = fto(tipo, T.w || "g");
+        pared.decode().catch(() => {
+        }).then(() => {
+          if (TIPOS[puesto] === T && pared.naturalWidth) {
+            fotoCalle = pared;
             if (esc) {
-              esc.foto(nv);
+              esc.foto(pared, T.g);
               pedirCuadro();
             }
             finFoto = "x";
@@ -126,7 +146,6 @@
         b.textContent = k;
         b.onclick = () => {
           if (tipo === k) return;
-          manual = true;
           tipo = k;
           marcar($("#tipos"), i);
           vista();
@@ -153,20 +172,12 @@
         ["#nom", "#nom2"].forEach((s) => {
           if ($(s) !== de) $(s).value = nombre;
         });
-        const b = pant.querySelector("b");
-        if (b) b.textContent = nombre.trim() || "Su negocio";
         clearTimeout(tn);
         tn = setTimeout(() => {
-          if (!manual) {
-            const h = PISTAS.find((x) => x[1].test(nombre));
-            if (h && h[0] !== tipo) {
-              tipo = h[0];
-              marcar($("#tipos"), Object.keys(TIPOS).indexOf(tipo));
-            }
-          }
-          if (esc) {
-            esc.nombre(nombre.trim());
-            finFoto = "x";
+          const h = pista(nombre);
+          if (h && h !== tipo) {
+            tipo = h;
+            marcar($("#tipos"), Object.keys(TIPOS).indexOf(tipo));
           }
           pedirCuadro();
           const y = pant.scrollTop;
@@ -197,7 +208,7 @@
       let ant = 0;
       let len = [];
       let dpr = 1;
-      const prog = () => cl(scrollY / Math.max(1, calle.offsetHeight - innerHeight));
+      const prog = () => cl(scrollY / Math.max(1, calle.offsetHeight - 2 * innerHeight));
       const poner2 = (e, k, v) => {
         if (e["_" + k] !== v) {
           e["_" + k] = v;
@@ -216,15 +227,12 @@
         poner2(f2, "opacity", b.toFixed(3));
         poner2(f2, "fontStretch", (62 + (ab - 62) * ss(0.55, 0.66, p)).toFixed(1) + "%");
         chats.forEach((c, i) => {
-          const s = 0.7 + i * 0.04, k = ss(s, s + 0.03, p) * (1 - ss(0.855, 0.885, p));
+          const s = 0.7 + i * 0.04, k = ss(s, s + 0.03, p);
           poner2(c, "opacity", k.toFixed(3));
           poner2(c, "transform", `translateY(${((1 - ss(s, s + 0.03, p)) * 34).toFixed(1)}px)`);
         });
         const m = Math.round(365 + (708 - 365) * cl(p / 0.86)), h = Math.floor(m / 60), t = `${h}:${String(m % 60).padStart(2, "0")} p. m.`;
         if (reloj.textContent !== t) reloj.textContent = t;
-        const pie = reloj.parentElement, al = innerWidth / innerHeight < 0.85;
-        poner2(pie, "transform", `translateY(${al ? 0 : (ss(0.86, 0.93, p) * 101).toFixed(1)}%)`);
-        poner2(pie, "visibility", p > 0.93 && !al ? "hidden" : "visible");
       }
       const secs = $$("main>section");
       const hora = $("#hora");
@@ -239,7 +247,7 @@
       };
       function estado() {
         const y = scrollY, k = Math.max(0, ys.findLastIndex((t) => t <= y + 38)), S = secs[k], en = k === 0;
-        barra.classList.toggle("nc", en ? p > 0.4 && (p < 0.965 || innerWidth / innerHeight < 0.85) : "nc" in S.dataset);
+        barra.classList.toggle("nc", en ? p > 0.4 : "nc" in S.dataset);
         barra.classList.toggle("sol", !en);
         barra.style.setProperty("--bf", S.dataset.bf);
         if (!en) {
@@ -325,8 +333,9 @@
           aw = innerWidth;
           const e = crearEscena(lienzo, { movil: mov });
           e.tam(innerWidth, lienzo.clientHeight, dpr);
-          if (fotoCalle) e.foto(fotoCalle);
-          e.nombre(nombre.trim());
+          letra = titulo();
+          if (fotoCalle) e.foto(fotoCalle, TIPOS[puesto].g);
+          e.nombre(letra);
           p = meta = prog();
           e.pintar(p, 0);
           esc = e;
